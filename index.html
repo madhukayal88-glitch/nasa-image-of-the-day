@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>NASA Image of the Day</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #0b0c2a;
+      color: white;
+      padding: 20px;
+    }
+
+    img {
+      width: 80%;
+      max-width: 500px;
+      margin-top: 20px;
+      border-radius: 10px;
+    }
+
+    input, button {
+      padding: 10px;
+      margin: 10px;
+    }
+
+    button {
+      background: #ff9800;
+      border: none;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🚀 NASA Image of the Day</h1>
+
+<input type="date" id="date">
+<button onclick="getImage()">Get Image</button>
+
+<div id="result"></div>
+
+<script>
+function getImage() {
+  const date = document.getElementById("date").value;
+  const result = document.getElementById("result");
+
+  if (!date) {
+    result.innerHTML = "Please select a date";
+    return;
+  }
+
+  result.innerHTML = "Loading...";
+
+  fetch(`https://api.nasa.gov/planetary/apod?date=${date}&api_key=DEMO_KEY`)
+    .then(res => res.json())
+    .then(data => {
+      result.innerHTML = `
+        <h2>${data.title}</h2>
+        <img src="${data.url}" alt="NASA Image">
+        <p>${data.explanation}</p>
+      `;
+    })
+    .catch(() => {
+      result.innerHTML = "Error loading data";
+    });
+}
+</script>
+
+</body>
+</html>
